@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Dashboard
+  h3 Dobrodošao #{user.username}!
+  a(href="/projects/new") ➕ Dodaj novi projekt       
+    a(href="/archive",style="margin-left:1rem; color:blue;")  Arhiva
+    a(href="/logout", style="margin-left:1rem; color:red;") Odjavi se
+
+  ul
+    if projects && projects.length
+      each project in projects
+        li
+          strong= project.naziv
+          |  - #{project.opis}
+
+          a(href="/projects/" + project._id) Pogledaj detalje
+          if project.voditelj._id.toString() === user._id.toString()
+            a(href="/projects/" + project._id + "/edit") Uredi
+            form(method="POST", action="/projects/" + project._id + "/delete", style="display:inline")
+              button(type="submit") Obriši
+            form(method="POST", action="/projects/" + project._id + "/archive", style="display:inline")
+              button(type="submit") Arhiviraj
+          else
+            a(href="/projects/" + project._id + "/edit") Uredi obavljene poslove
+    else
+      li Nema projekata

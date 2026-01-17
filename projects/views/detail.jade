@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  h1= project.naziv
+  p= project.opis
+  p Voditelj: #{project.voditelj.username}
+  p Članovi: #{project.clanovi.map(c => c.username).join(', ')}
+  p Cijena: #{project.cijena}
+  p Obavljeni poslovi: #{project.poslovi}
+  p Datum početka: #{project.datumPocetka ? project.datumPocetka.toLocaleDateString() : ''}
+  p Datum završetka: #{project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : ''}
+  p Arhiviran: #{project.arhiviran ? 'Da' : 'Ne'}
+
+  if isVoditelj
+    a(href="/projects/" + project._id + "/edit") Uredi
+    form(method="POST", action="/projects/" + project._id + "/delete", style="display:inline")
+      button(type="submit") Obriši
+  else if isClan
+    a(href="/projects/" + project._id + "/edit") Uredi obavljene poslove

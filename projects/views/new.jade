@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  h1 Novi projekt
+
+  form(method="POST", action="/projects")
+    label Naziv
+    input(type="text", name="naziv", required)
+
+    label Opis
+    textarea(name="opis")
+
+    label Cijena
+    input(type="number", name="cijena", required)
+
+    label Datum početka
+    input(type="date", name="datumPocetka")
+
+    label Datum završetka
+    input(type="date", name="datumZavrsetka")
+
+    label Članovi tima
+    select(name="clanovi", multiple)
+      if users && users.length
+        each u in users
+          option(value=u._id)= u.username
+
+    br
+    button(type="submit") Dodaj projekt

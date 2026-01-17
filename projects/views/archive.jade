@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Arhivirani projekti
+
+  a(href="/dashboard") ⬅️ Povratak na Dashboard
+
+  if projects && projects.length
+    ul
+      each project in projects
+        li
+          strong= project.naziv
+          |  - #{project.opis}
+          br
+          | Voditelj: #{project.voditelj.username}
+          br
+          | Članovi: #{project.clanovi.map(c => c.username).join(', ')}
+          br
+          | Cijena: #{project.cijena}
+          br
+          | Obavljeni poslovi: #{project.poslovi}
+          br
+          | Datum početka: #{project.datumPocetka ? project.datumPocetka.toLocaleDateString() : ''}
+          br
+          | Datum završetka: #{project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : ''}
+  else
+    p Nema arhiviranih projekata.

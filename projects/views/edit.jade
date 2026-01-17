@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  h1 Uredi projekt
+
+  form(method="POST", action="/projects/" + project._id + "/edit")
+    if isVoditelj
+      label Naziv
+      input(type="text", name="naziv", value=project.naziv, required)
+
+      label Opis
+      textarea(name="opis")= project.opis
+
+      label Cijena
+      input(type="number", name="cijena", value=project.cijena, required)
+
+      label Datum početka
+      input(type="date", name="datumPocetka", value=project.datumPocetka.toISOString().substring(0,10))
+
+      label Datum završetka
+      input(type="date", name="datumZavrsetka", value=project.datumZavrsetka.toISOString().substring(0,10))
+
+      label Članovi tima
+      select(name="clanovi", multiple)
+        if users && users.length
+          each u in users
+            option(value=u._id selected=project.clanovi.some(c=>c._id.toString()===u._id.toString()))= u.username
+
+    label Obavljeni poslovi
+    textarea(name="poslovi")= project.poslovi
+
+    br
+    button(type="submit") Spremi

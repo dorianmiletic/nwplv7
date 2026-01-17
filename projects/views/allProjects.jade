@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  h1 Svi projekti
+  a(href="/dashboard") ⬅️ Povratak na dashboard
+
+  ul
+    if projekti.length
+      each p in projekti
+        li
+          strong= p.naziv
+          |  - #{p.opis}
+          a(href="/projects/" + p._id) Detalji
+    else
+      li Nema projekata.
